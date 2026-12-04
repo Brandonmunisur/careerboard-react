@@ -1,6 +1,8 @@
 name: Deploy CareerBoard to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -28,6 +30,7 @@ jobs:
       - name: Build for project Pages URL
         run: npm run build -- --base=/careerboard-react/
       - name: Publish compiled site to gh-pages branch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
